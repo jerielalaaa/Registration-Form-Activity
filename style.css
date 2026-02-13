@@ -1,0 +1,115 @@
+:root {
+    --primary-bg-color: #e84393; /* Baby Pink */
+    --bg-white: #ffffff; 
+    --accent-pink: #e84393;
+    --soft-pink-bg: #fff0f5;
+    --text-color: #5d3a3a;
+    --button-gradient: linear-gradient(to right, #e84393, #ff758c);
+}
+
+body {
+    background-color: var(--primary-bg-color);
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    color: var(--text-color);
+}
+
+/* Container Styling */
+.glass-container {
+    background-color: var(--bg-white);
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    width: 800px;
+    max-width: 100%;
+    position: relative;
+    overflow: hidden;
+    border: none;
+}
+
+/* Top colored bar */
+.glass-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: var(--button-gradient);
+}
+
+.header h2 {
+    font-weight: 700;
+    color: var(--text-color);
+}
+.header p {
+    color: #a87878;
+}
+
+/* --- Overriding Bootstrap Inputs for Pink Theme --- */
+
+.form-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+    color: var(--text-color);
+}
+
+.form-control, .form-select, .input-group-text {
+    border-color: #f3dce4;
+    background-color: var(--soft-pink-bg);
+    border-radius: 10px;
+}
+
+/* Fix input group corners so they look joined */
+.input-group .input-group-text {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    background-color: var(--soft-pink-bg);
+    border-right: none;
+    color: #eda4b3; /* Pink Icons */
+}
+
+.input-group .form-control, 
+.input-group .form-select {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-left: none;
+}
+
+.input-group .form-control:focus, 
+.input-group .form-select:focus {
+    box-shadow: 0 0 0 0.25rem rgba(232, 67, 147, 0.15); /* Pink Glow */
+    border-color: var(--accent-pink);
+    z-index: 3;
+}
+
+/* Buttons and Links */
+.btn-pink {
+    background: var(--button-gradient);
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: transform 0.2s;
+}
+
+.btn-pink:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(to right, #d63078, #f3687e);
+    color: white;
+}
+
+.pink-link {
+    color: var(--accent-pink);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.pink-link:hover {
+    color: #c43278;
+}
+
+/* Adjust textarea height to match inputs generally */
+textarea.form-control {
+    min-height: 58px; /* Approximate height of other inputs */
+    resize: none;
+}
